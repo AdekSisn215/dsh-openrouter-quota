@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenRouter free quota",
+    "description": "Shows the remaining free daily OpenRouter requests beside the model selector, with colour cues, and hides itself for other providers. Routes pointed at a local relay can be declared in the plugin's routes config.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,4 @@
+- insert:
+    - id: openrouter-quota
+      name: dsh-openrouter-quota
+      config: {}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenRouter 免费配额",
+    "description": "在模型选择器旁显示剩余的 OpenRouter 每日免费请求数（含颜色提示）；其他供应商时自动隐藏。指向本地中继的路由可在插件配置 routes 中声明。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

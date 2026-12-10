@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" font-family="Segoe UI, sans-serif">
+  <rect x="4" y="4" width="632" height="142" rx="18" fill="#262626"/>
+  <text x="28" y="48" font-size="17" fill="#9a9a9a">Опишите, что хотите сделать</text>
+  <text x="386" y="104" font-size="16" font-weight="600" fill="#3fb96f">847 / 1000</text>
+  <rect x="386" y="112" width="92" height="4" rx="2" fill="#4a4a4a"/>
+  <rect x="386" y="112" width="78" height="4" rx="2" fill="#3fb96f"/>
+  <text x="492" y="104" font-size="15" fill="#d8d8d8">Meta: Muse Ember 1.1 (free) ▾</text>
+  <circle cx="596" cy="98" r="16" fill="#4a6fa5"/>
+  <path d="M596 90 v14 M590 97 l6 -6 6 6" stroke="#e8eef7" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,12 @@
+# Dependencies (installed by the DSH profile, never committed)
+node_modules/
+
+# Local install artifacts
+*.tgz
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
