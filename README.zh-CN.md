@@ -12,6 +12,16 @@
 
 ![配额悬停卡片](docs/screenshots/tooltip.png)
 
+_渲染示意图；真实截图见下文。_
+
+## 真实截图
+
+在真实运行的 DeepSeek Harness 会话中捕获（俄语界面）：
+
+![真实会话中的指示器](docs/screenshots/real-indicator.png)
+
+![真实配额卡片](docs/screenshots/real-tooltip.png)
+
 ## 功能
 
 - **真实配额，不做猜测** — 数据来自 `GET https://openrouter.ai/api/v1/key`（`data.free_model_daily_requests`：`used`、`limit`、`remaining`）。代码中没有写死的上限，不维护自己的请求计数器，也不使用金额上限（`limit_remaining`）。
@@ -90,3 +100,5 @@ install_bundle target=<本文件夹的路径>
 ## 许可证
 
 [MIT](LICENSE)。代码为原创作品，不含捆绑的第三方代码；运行时仅使用 DeepSeek Harness 宿主自身提供的服务。
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

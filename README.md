@@ -12,6 +12,16 @@ Hover (or focus) the indicator for the full breakdown:
 
 ![Quota tooltip](docs/screenshots/tooltip.png)
 
+_Rendered illustrations of the indicator and tooltip. Real captures from a live DeepSeek Harness session follow below._
+
+## Real screenshots
+
+Captured in a live DeepSeek Harness session (Russian UI):
+
+![Indicator in the live composer](docs/screenshots/real-indicator.png)
+
+![Live quota tooltip](docs/screenshots/real-tooltip.png)
+
 ## Features
 
 - **Real quota, no guessing** — numbers come from `GET https://openrouter.ai/api/v1/key` (`data.free_model_daily_requests`: `used`, `limit`, `remaining`). No hard-coded limit, no own request counter, and the money limit (`limit_remaining`) is never used.
@@ -90,3 +100,5 @@ Repository layout:
 ## License
 
 [MIT](LICENSE). The code is original work with no bundled third-party code; at runtime it uses only services the DeepSeek Harness host itself provides.
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

@@ -12,6 +12,16 @@
 
 ![Карточка квоты](docs/screenshots/tooltip.png)
 
+_Отрисованные иллюстрации индикатора и карточки. Реальные снимки из живой сессии DeepSeek Harness — ниже._
+
+## Реальные скриншоты
+
+Захвачено в живой сессии DeepSeek Harness (русский интерфейс):
+
+![Индикатор в живом композере](docs/screenshots/real-indicator.png)
+
+![Живая карточка квоты](docs/screenshots/real-tooltip.png)
+
 ## Возможности
 
 - **Реальная квота без угадываний** — числа берутся из `GET https://openrouter.ai/api/v1/key` (`data.free_model_daily_requests`: `used`, `limit`, `remaining`). Фиксированного лимита в коде нет, собственного счётчика запросов не ведётся, денежный лимит (`limit_remaining`) не используется.
@@ -90,3 +100,5 @@ install_bundle target=<путь к этому каталогу>
 ## Лицензия
 
 [MIT](LICENSE). Код оригинальный, стороннего кода в комплекте нет; в рантайме используются только сервисы, предоставляемые самим хостом DeepSeek Harness.
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
