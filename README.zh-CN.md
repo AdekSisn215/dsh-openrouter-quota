@@ -2,7 +2,7 @@
 
 # 面向 DeepSeek Harness 的 OpenRouter 免费配额
 
-![version](https://img.shields.io/badge/version-1.0.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.3-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
 
 一款 DSH 插件，在消息输入框中、模型选择器正左侧显示 OpenRouter 每日免费请求配额的剩余量：`剩余 / 上限`，下方附一条细进度条。
 
@@ -48,7 +48,7 @@ _渲染示意图；真实截图见下文。_
 
 ## 安装
 
-1. 克隆本仓库（或下载并解压发布包 `dsh-openrouter-quota-1.0.0.tgz`）。
+1. 克隆本仓库（或从 Releases 页面下载并解压最新发布包 `dsh-openrouter-quota-<version>.tgz`）。
 2. 在 DeepSeek Harness 中打开 **Plugins → Add plugin**，选择克隆/解压后的文件夹。
 3. 确认 `openrouter-quota` 行已启用，然后选择一个 OpenRouter 模型 —— 指示器将出现在模型选择器旁。
 

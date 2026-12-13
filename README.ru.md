@@ -2,7 +2,7 @@
 
 # Квота OpenRouter для DeepSeek Harness
 
-![version](https://img.shields.io/badge/version-1.0.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.3-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
 
 Плагин DSH, показывающий оставшуюся суточную бесплатную квоту запросов OpenRouter в панели ввода сообщения, непосредственно слева от селектора модели: `осталось / лимит` и тонкую полоску под числами.
 
@@ -48,7 +48,7 @@ _Отрисованные иллюстрации индикатора и кар�
 
 ## Установка
 
-1. Склонируйте этот репозиторий (или скачайте и распакуйте релизный тарбол `dsh-openrouter-quota-1.0.0.tgz`).
+1. Склонируйте репозиторий (или скачайте и распакуйте последний релизный тарбол `dsh-openrouter-quota-<version>.tgz` со страницы Releases).
 2. В DeepSeek Harness откройте **Плагины → Добавить плагин** и укажите каталог репозитория.
 3. Убедитесь, что строка `openrouter-quota` включена, и выберите модель OpenRouter — индикатор появится рядом с селектором модели.
 

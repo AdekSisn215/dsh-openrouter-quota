@@ -2,7 +2,7 @@
 
 # OpenRouter Free Quota for DeepSeek Harness
 
-![version](https://img.shields.io/badge/version-1.0.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.3-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
 
 A DSH plugin that shows the remaining free daily OpenRouter request quota in the message composer, immediately to the left of the model selector: `remaining / limit` with a thin progress bar underneath.
 
@@ -48,7 +48,7 @@ Captured in a live DeepSeek Harness session (Russian UI):
 
 ## Installation
 
-1. Clone this repository (or download and unpack the release tarball `dsh-openrouter-quota-1.0.0.tgz`).
+1. Clone this repository (or download and unpack the latest release tarball `dsh-openrouter-quota-<version>.tgz` from the Releases page).
 2. In DeepSeek Harness, open **Plugins → Add plugin** and choose the cloned/unpacked folder.
 3. Make sure the `openrouter-quota` row is enabled, then select an OpenRouter model — the indicator appears beside the model selector.
 

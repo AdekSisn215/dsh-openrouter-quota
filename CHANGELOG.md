@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) where the DSH
 `engines.dsh` prerelease range applies.
 
+## [1.0.3] - 2026-12-13
+
+### Fixed
+
+- Installation instructions in all three READMEs named a stale tarball
+  (`dsh-openrouter-quota-1.0.0.tgz`); they now point at the latest release
+  tarball on the Releases page (`dsh-openrouter-quota-<version>.tgz`), so
+  the instructions cannot go stale again. Documentation only — no code
+  changes. (Requirements were already `^0.3.0-rc.1` in the READMEs and
+  `engines.dsh` since 1.0.1.)
+
 ## [1.0.2] - 2026-12-13
 
 ### Fixed
