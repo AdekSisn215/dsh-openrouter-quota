@@ -2,7 +2,7 @@
 
 # 面向 DeepSeek Harness 的 OpenRouter 免费配额
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.2.3--alpha.3-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
 
 一款 DSH 插件，在消息输入框中、模型选择器正左侧显示 OpenRouter 每日免费请求配额的剩余量：`剩余 / 上限`，下方附一条细进度条。
 
@@ -42,7 +42,7 @@ _渲染示意图；真实截图见下文。_
 
 ## 要求与兼容性
 
-- DeepSeek Harness `^0.2.3-alpha.3`（`engines.dsh`）。已在 `0.2.3-alpha.3` 上开发并验证。
+- DeepSeek Harness `^0.3.0-rc.1`（`engines.dsh`）。已在 `0.3.0-rc.1` 上开发并验证。
 - 已在 DSH 中配置的 OpenRouter 供应商路由（通过 `@deepseek-ai/dsh-llm-pi-ai` 或内置 `openrouter` 路由），且 API 密钥可用。
 - 无运行时依赖：插件为纯 JavaScript，只使用宿主提供的服务。
 

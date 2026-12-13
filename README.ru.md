@@ -2,7 +2,7 @@
 
 # Квота OpenRouter для DeepSeek Harness
 
-![version](https://img.shields.io/badge/version-1.0.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.2.3--alpha.3-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
 
 Плагин DSH, показывающий оставшуюся суточную бесплатную квоту запросов OpenRouter в панели ввода сообщения, непосредственно слева от селектора модели: `осталось / лимит` и тонкую полоску под числами.
 
@@ -42,7 +42,7 @@ _Отрисованные иллюстрации индикатора и кар�
 
 ## Требования и совместимость
 
-- DeepSeek Harness `^0.2.3-alpha.3` (`engines.dsh`). Разработано и проверено на `0.2.3-alpha.3`.
+- DeepSeek Harness `^0.3.0-rc.1` (`engines.dsh`). Разработано и проверено на `0.3.0-rc.1`.
 - Маршрут провайдера OpenRouter, настроенный в DSH (через `@deepseek-ai/dsh-llm-pi-ai` или штатный маршрут `openrouter`), с рабочим API-ключом.
 - Рантайм-зависимостей нет: плагин — чистый JavaScript поверх сервисов хоста.
 

@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) where the DSH
 `engines.dsh` prerelease range applies.
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+
+- Compatibility with DeepSeek Harness 0.3.0-rc.1: `engines.dsh` widened from
+  `^0.2.3-alpha.3` (which rejects 0.3.0 prereleases, so the bundle was
+  skipped at startup) to `^0.3.0-rc.1`. The 0.2.3-alpha.3 → 0.3.0 upgrade
+  guides touch none of this plugin's surfaces — the
+  `conversation.input.right` slot, `webServer` prefix routes,
+  `configEditor.configuration()`, `credentials.resolve()`, the `llm/stream`
+  waterfall, and the client `modelDirectories` service are all unchanged
+  and were verified live on the new runtime — so no code changes were
+  needed.
+
 ## [1.0.0] - 2026-12-10
 
 Initial public release.
