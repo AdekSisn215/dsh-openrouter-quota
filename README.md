@@ -2,7 +2,7 @@
 
 # OpenRouter Free Quota for DeepSeek Harness
 
-![version](https://img.shields.io/badge/version-1.0.1-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.2-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
 
 A DSH plugin that shows the remaining free daily OpenRouter request quota in the message composer, immediately to the left of the model selector: `remaining / limit` with a thin progress bar underneath.
 

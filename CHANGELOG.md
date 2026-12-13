@@ -5,6 +5,18 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) where the DSH
 `engines.dsh` prerelease range applies.
 
+## [1.0.2] - 2026-12-13
+
+### Fixed
+
+- The snapshot route (`/__dsh-openrouter-quota/snapshot`) now requires DSH
+  access: the handler asks the connection service to admit every request
+  (`connection.admit`) and answers with the rejection status (403 when the
+  service is absent or throws) instead of serving quota data to any local
+  web page that guessed the route. The traceable-proxy service handle is
+  unwrapped via the `cordis.original` symbol, since property reads on the
+  proxy throw outside an injected scope.
+
 ## [1.0.1] - 2026-12-13
 
 ### Fixed

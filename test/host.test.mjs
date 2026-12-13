@@ -1,7 +1,7 @@
 // Runnable check for the host half: route detection, quota parsing, dedupe.
 // Run: node test/host.test.mjs   (any Node >= 20; no network needed)
 import assert from 'node:assert'
-import { apply } from '../index.js'
+import { apply, admitRequest } from '../index.js'
 
 process.env.OPENROUTER_API_KEY = 'fake-key-stock'
 
@@ -17,6 +17,20 @@ globalThis.fetch = async () => {
 
 const listeners = {}
 let mount
+const realConnection = {
+  admit(request) {
+    return request.headers && request.headers['x-test-allow'] ? { peer: {} } : { rejection: 403 }
+  },
+}
+// Mirrors cordis's traceable proxy: property reads throw outside an injected
+// scope; only the cordis.original symbol unwraps to the real service.
+const connectionProxy = new Proxy(realConnection, {
+  get(target, prop, receiver) {
+    if (prop === Symbol.for('cordis.original')) return target
+    if (prop === 'admit') throw new Error('cannot get property without inject')
+    return Reflect.get(target, prop, receiver)
+  },
+})
 const ctx = {
   get: (name) => {
     if (name === 'configEditor') {
@@ -41,6 +55,7 @@ const ctx = {
     if (name === 'credentials') {
       return { resolve: async (ref) => (ref === 'OR_API_KEY' ? { value: 'fake-key-test', source: 'test' } : undefined) }
     }
+    if (name === 'connection') return connectionProxy
     return undefined
   },
   inject: (_deps, cb) => cb({
@@ -57,23 +72,28 @@ const ctx = {
 
 apply(ctx, {})
 
-function request(query) {
+function requestRaw(query, headers = { 'x-test-allow': '1' }) {
   return new Promise((resolve, reject) => {
     const chunks = []
     const res = {
       writableEnded: false,
-      writeHead() {},
+      status: undefined,
+      writeHead(status) { this.status = status },
       end(chunk) { chunks.push(chunk); this.writableEnded = true },
     }
-    mount.handler({ url: `/__dsh-openrouter-quota/snapshot?${query}`, method: 'GET' }, res)
+    mount.handler({ url: `/__dsh-openrouter-quota/snapshot?${query}`, method: 'GET', headers }, res)
     const deadline = Date.now() + 5000
     const poll = () => {
-      if (res.writableEnded) resolve(JSON.parse(chunks.join('')))
+      if (res.writableEnded) resolve({ status: res.status, body: JSON.parse(chunks.join('')) })
       else if (Date.now() > deadline) reject(new Error('timeout'))
       else setTimeout(poll, 5)
     }
     poll()
   })
+}
+
+async function request(query) {
+  return (await requestRaw(query)).body
 }
 
 // OpenRouter route by baseURL: real numbers from the stubbed /key answer.
@@ -100,5 +120,15 @@ const [a, b] = await Promise.all([request('provider=or&refresh=1'), request('pro
 assert.equal(a.remaining, 847)
 assert.equal(b.remaining, 847)
 assert.equal(fetchCalls, callsBefore + 1)
+
+// Route access check: the traceable-proxy unwrap admits authorized requests;
+// everything else fails closed without spending an upstream fetch.
+assert.equal(admitRequest(ctx, { headers: { 'x-test-allow': '1' } }), 0)
+assert.equal(admitRequest(ctx, { headers: {} }), 403)
+assert.equal(admitRequest({ get: () => undefined }, { headers: { 'x-test-allow': '1' } }), 403)
+const callsBeforeDeny = fetchCalls
+const denied = await requestRaw('provider=or&refresh=1', {})
+assert.equal(denied.status, 403)
+assert.equal(fetchCalls, callsBeforeDeny)
 
 console.log('host.test.mjs OK')

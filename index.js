@@ -39,6 +39,32 @@ function sendJson(res, status, body) {
   res.end(payload)
 }
 
+/**
+ * DSH access check for the snapshot route: 0 when the connection service
+ * admits the request, otherwise the rejection status (fail-closed 403 when
+ * the service is absent or throws). `ctx.get('connection')` returns a
+ * traceable proxy whose property reads throw outside an injected scope, so
+ * the real service is unwrapped via the `cordis.original` symbol first.
+ */
+export function admitRequest(ctx, req) {
+  try {
+    const proxied = typeof ctx?.get === 'function' ? ctx.get('connection') : ctx?.connection
+    const connection = proxied?.[Symbol.for('cordis.original')] ?? proxied
+    if (!connection || typeof connection.admit !== 'function') return 403
+    const admission = connection.admit({
+      headers: req?.headers ?? {},
+      method: req?.method,
+      url: typeof req?.url === 'string' ? req.url : undefined,
+      socket: req?.socket,
+    })
+    if (admission && admission.peer) return 0
+    const rejection = admission?.rejection
+    return rejection === 401 || rejection === 403 || rejection === 503 ? rejection : 403
+  } catch {
+    return 403
+  }
+}
+
 /** @param {unknown} raw @returns {{ routes: Record<string, string> }} */
 function normalizeConfig(raw) {
   const routes = {}
@@ -246,6 +272,11 @@ export function apply(ctx, rawConfig) {
   /* --------------------------------------------------------------- web route */
 
   const handler = (req, res) => {
+    const admitted = admitRequest(ctx, req)
+    if (admitted !== 0) {
+      sendJson(res, admitted, { error: 'forbidden' })
+      return
+    }
     let url
     try { url = new URL(req.url ?? '/', 'http://quota.invalid') } catch {
       sendJson(res, 400, { error: 'bad url' })
