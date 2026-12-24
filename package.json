@@ -1,10 +1,10 @@
 {
   "name": "dsh-openrouter-quota",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "type": "module",
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.3.0-rc.1 || ^0.4.0-alpha.1"
   },
   "exports": {
     ".": "./index.js",

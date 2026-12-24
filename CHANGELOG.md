@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) where the DSH
 `engines.dsh` prerelease range applies.
 
+## [1.0.4] - 2026-12-25
+
+### Fixed
+
+- Support DeepSeek Harness 0.4.0-alpha.1 without an exact-version risk
+  exemption: extend the declared compatible range to
+  `^0.3.0-rc.1 || ^0.4.0-alpha.1`.
+- Verified the existing host and client APIs on the actual 0.4.0-alpha.1 Web
+  runtime: authorized quota snapshots, rejection of unauthenticated reads,
+  official/custom OpenRouter and explicit relay routes, non-OpenRouter
+  exclusion, cache, composer indicator, tooltip, and manual refresh.
+  The isolated test used synthetic quota data and credentials with no model
+  requests. Runtime JavaScript is unchanged.
+- Updated the English, Russian and Chinese documentation and added a
+  screenshot from the compatibility test.
+
 ## [1.0.3] - 2026-12-13
 
 ### Fixed

@@ -2,7 +2,7 @@
 
 # OpenRouter Free Quota for DeepSeek Harness
 
-![version](https://img.shields.io/badge/version-1.0.3-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.4-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x%20%7C%200.4.0--alpha.1-lightgrey)
 
 A DSH plugin that shows the remaining free daily OpenRouter request quota in the message composer, immediately to the left of the model selector: `remaining / limit` with a thin progress bar underneath.
 
@@ -42,9 +42,14 @@ Captured in a live DeepSeek Harness session (Russian UI):
 
 ## Requirements and compatibility
 
-- DeepSeek Harness `^0.3.0-rc.1` (`engines.dsh`). Developed and verified against `0.3.0-rc.1`.
+- DeepSeek Harness `^0.3.0-rc.1 || ^0.4.0-alpha.1` (`engines.dsh`). The original 0.3.x support is retained; version 1.0.4 was verified on the actual DSH 0.4.0-alpha.1 Web host and client. An isolated fixture verified the quota indicator, tooltip and manual refresh, route detection, caching, and rejection of unauthenticated requests. No real API keys or model requests were used.
+
 - An OpenRouter provider route configured in DSH (via `@deepseek-ai/dsh-llm-pi-ai` or the stock `openrouter` route) with a working API key.
 - No runtime dependencies: the plugin is plain JavaScript using host-provided services only.
+
+DSH 0.4.0-alpha.1 compatibility check (fixture quota, not live account data):
+
+![DSH 0.4.0-alpha.1 compatibility](docs/screenshots/compat-0.4.0-alpha.1.png)
 
 ## Installation
 

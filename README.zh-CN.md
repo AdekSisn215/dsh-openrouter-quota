@@ -2,7 +2,7 @@
 
 # 面向 DeepSeek Harness 的 OpenRouter 免费配额
 
-![version](https://img.shields.io/badge/version-1.0.3-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-%5E0.3.0--rc.1-lightgrey)
+![version](https://img.shields.io/badge/version-1.0.4-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x%20%7C%200.4.0--alpha.1-lightgrey)
 
 一款 DSH 插件，在消息输入框中、模型选择器正左侧显示 OpenRouter 每日免费请求配额的剩余量：`剩余 / 上限`，下方附一条细进度条。
 
@@ -42,9 +42,14 @@ _渲染示意图；真实截图见下文。_
 
 ## 要求与兼容性
 
-- DeepSeek Harness `^0.3.0-rc.1`（`engines.dsh`）。已在 `0.3.0-rc.1` 上开发并验证。
+- DeepSeek Harness `^0.3.0-rc.1 || ^0.4.0-alpha.1`（`engines.dsh`）。保留原有 0.3.x 支持；1.0.4 已在实际的 DSH 0.4.0-alpha.1 Web Host 和 Client 上验证。隔离测试验证了配额指示器、提示框、手动刷新、路由识别、缓存以及对未经身份验证请求的拒绝。未使用真实 API 密钥，也未发送模型请求。
+
 - 已在 DSH 中配置的 OpenRouter 供应商路由（通过 `@deepseek-ai/dsh-llm-pi-ai` 或内置 `openrouter` 路由），且 API 密钥可用。
 - 无运行时依赖：插件为纯 JavaScript，只使用宿主提供的服务。
+
+DSH 0.4.0-alpha.1 兼容性检查（模拟配额，非真实账号数据）：
+
+![DSH 0.4.0-alpha.1 compatibility](docs/screenshots/compat-0.4.0-alpha.1.png)
 
 ## 安装
 
