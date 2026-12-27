@@ -4,23 +4,28 @@
 
 ![version](https://img.shields.io/badge/version-1.0.4-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x%20%7C%200.4.0--alpha.1-lightgrey)
 
-A DSH plugin that shows the remaining free daily OpenRouter request quota in the message composer, immediately to the left of the model selector: `remaining / limit` with a thin progress bar underneath.
+See how many free OpenRouter requests you have left without leaving DeepSeek Harness. The indicator sits immediately to the left of the model selector and shows `remaining / limit` with a thin progress bar. Hover or focus it for the full quota breakdown. Values come directly from OpenRouter's `/key` API, without hard-coded limits or a separate request counter.
 
-![Indicator beside the model selector](docs/screenshots/indicator.png)
+**No extra API key to enter.** The plugin uses the credential your OpenRouter route already uses. The key stays on the host and is sent only to OpenRouter. If the API is temporarily unavailable, the last successful reading stays visible, marked as possibly outdated, instead of showing a misleading zero.
 
-Hover (or focus) the indicator for the full breakdown:
+**Easy to install.** With an OpenRouter route already configured, clone this repository or unpack a release, then choose its folder in **Plugins → Add plugin**. If your agent has the plugin manager tool, you can ask it to clone this repository and install the local folder using `install_bundle`. No changes to DSH core are required. [Installation details](#installation).
 
-![Quota tooltip](docs/screenshots/tooltip.png)
+![Quota indicator in a live DeepSeek Harness session](docs/screenshots/real-indicator.png)
 
-_Rendered illustrations of the indicator and tooltip. Real captures from a live DeepSeek Harness session follow below._
+_Actual DeepSeek Harness session (Russian UI)._
 
-## Real screenshots
-
-Captured in a live DeepSeek Harness session (Russian UI):
-
-![Indicator in the live composer](docs/screenshots/real-indicator.png)
+<details>
+<summary>See the quota tooltip and interface illustrations</summary>
 
 ![Live quota tooltip](docs/screenshots/real-tooltip.png)
+
+![Indicator illustration](docs/screenshots/indicator.png)
+
+![Tooltip illustration](docs/screenshots/tooltip.png)
+
+_The first image is a live screenshot; the other two are rendered illustrations._
+
+</details>
 
 ## Features
 

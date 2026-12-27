@@ -4,23 +4,28 @@
 
 ![version](https://img.shields.io/badge/version-1.0.4-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3.x%20%7C%200.4.0--alpha.1-lightgrey)
 
-一款 DSH 插件，在消息输入框中、模型选择器正左侧显示 OpenRouter 每日免费请求配额的剩余量：`剩余 / 上限`，下方附一条细进度条。
+无需离开 DeepSeek Harness，即可查看 OpenRouter 今日还剩多少免费请求。指示器位于模型选择器左侧，显示 `剩余 / 上限`，下方附有细进度条。将鼠标悬停或使用键盘聚焦，即可查看完整的配额明细。数据直接来自 OpenRouter 的 `/key` API，无需猜测限额，也无需另行维护请求计数器。
 
-![模型选择器旁的指示器](docs/screenshots/indicator.png)
+**无需额外输入 API 密钥。** 插件使用当前 OpenRouter 路由已有的凭据。密钥保留在主机端，只发送给 OpenRouter。如果 API 暂时不可用，指示器会保留最后一次成功读取的数值，并标注“数据可能已过期”，而不会误显示为零。
 
-将鼠标悬停（或键盘聚焦）在指示器上可查看详细数据：
+**安装简单。** 配置好 OpenRouter 路由后，克隆本仓库或解压发行包，再通过 **Plugins → Add plugin** 选择对应文件夹。如果智能体具备插件管理工具，可以请它克隆本仓库，并使用 `install_bundle` 安装本地文件夹。无需修改 DSH 内核。[安装详情](#安装)。
 
-![配额悬停卡片](docs/screenshots/tooltip.png)
+![DeepSeek Harness 真实会话中的配额指示器](docs/screenshots/real-indicator.png)
 
-_渲染示意图；真实截图见下文。_
+_真实运行的 DeepSeek Harness 截图（俄语界面）。_
 
-## 真实截图
+<details>
+<summary>查看配额详情提示框与界面示意图</summary>
 
-在真实运行的 DeepSeek Harness 会话中捕获（俄语界面）：
+![真实会话中的配额详情](docs/screenshots/real-tooltip.png)
 
-![真实会话中的指示器](docs/screenshots/real-indicator.png)
+![指示器示意图](docs/screenshots/indicator.png)
 
-![真实配额卡片](docs/screenshots/real-tooltip.png)
+![配额详情示意图](docs/screenshots/tooltip.png)
+
+_第一张为真实截图，其余两张为渲染示意图。_
+
+</details>
 
 ## 功能
 
